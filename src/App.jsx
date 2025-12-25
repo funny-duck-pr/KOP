@@ -3,19 +3,22 @@ import StartPage from './pages/StartPage/StartPage';
 import GamePage from './pages/GamePage/GamePage';
 import ResultPage from './pages/ResultPage/ResultPage';
 import './App.css';
+
 function App()
 {
     const [currentView, setCurrentView] = useState('start');
     const [isWinner, setIsWinner] = useState(false);
+    const [lastWord, setLastWord] = useState('');
 
     const handleStartGame = () =>
     {
         setCurrentView('game');
     };
 
-    const handleEndGame = (winStatus) =>
+    const handleEndGame = (winStatus, word) =>
     {
         setIsWinner(winStatus);
+        setLastWord(word);
         setCurrentView('result');
     };
 
@@ -42,6 +45,7 @@ function App()
             {currentView === 'result' && (
                 <ResultPage
                     isWinner={isWinner}
+                    word={lastWord}
                     onRestart={handleRestart}
                     onGoHome={handleBackToMenu}
                 />

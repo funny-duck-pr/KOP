@@ -1,32 +1,53 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import HangmanFigure from '../../components/game/HangmanFigure/HangmanFigure';
 import WordDisplay from '../../components/game/WordDisplay/WordDisplay';
 import Keyboard from '../../components/game/Keyboard/Keyboard';
+import { useHangman } from '../../hooks/useHangman';
 import './GamePage.css';
 
 const GamePage = ({ onEndGame }) =>
 {
+    const
+        {
+        targetWord,
+        guessedLetters,
+        mistakes,
+        guessLetter,
+        isWinner,
+        isLoser
+    } = useHangman();
+
+    useEffect(() =>
+    {
+        if (isWinner)
+        {
+            const timer = setTimeout(() => onEndGame(true, targetWord), 500);
+            return () => clearTimeout(timer);
+        }
+        if (isLoser)
+        {
+            const timer = setTimeout(() => onEndGame(false, targetWord), 500);
+            return () => clearTimeout(timer);
+        }
+    }, [isWinner, isLoser, onEndGame, targetWord]);
+
     return (
         <div className="page game-page">
             <div className="game-top">
-                <HangmanFigure />
+                <HangmanFigure mistakes={mistakes} />
             </div>
 
             <div className="game-middle">
-                <WordDisplay />
+                <WordDisplay word={targetWord} guessedLetters={guessedLetters} />
             </div>
 
             <div className="game-bottom">
-                <Keyboard />
+                <Keyboard
+                    onGuess={guessLetter}
+                    guessedLetters={guessedLetters}
+                    disabled={isWinner || isLoser}
+                />
             </div>
-
-            {/* Тимчасова кнопка для тестування переходу на ResultPage */}
-            <button
-                style={{marginTop: '20px', opacity: 0.5}}
-                onClick={() => onEndGame(true)}
-            >
-                (Dev: Win Game)
-            </button>
         </div>
     );
 };

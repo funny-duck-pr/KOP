@@ -1,18 +1,18 @@
 import React from 'react';
 import './WordDisplay.css';
 
-const WordDisplay = () =>
-{
-    const word = ['R', 'E', 'A', 'C', 'T'];
-
+const WordDisplay = ({ word, guessedLetters }) => {
     return (
         <div className="word-display">
-            {word.map((letter, index) => (
-                <span key={index} className="letter-slot">
-          {/* У майбутньому тут буде умова: відгадано чи ні */}
-                    {index === 2 ? letter : '_'}
-        </span>
-            ))}
+            {word.split('').map((letter, index) =>
+            {
+                const isGuessed = guessedLetters.has(letter);
+                return (
+                    <span key={index} className={`letter-slot ${isGuessed ? 'guessed' : ''}`}>
+            {isGuessed ? letter : ''}
+          </span>
+                );
+            })}
         </div>
     );
 };

@@ -5,6 +5,7 @@
     gap: 12px;
     margin: 30px 0;
     font-family: monospace;
+    min-width: 30px; min-height: 40px;
 }
 
 .letter-slot
