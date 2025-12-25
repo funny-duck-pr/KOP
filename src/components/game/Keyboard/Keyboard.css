@@ -1,0 +1,30 @@
+.keyboard-grid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.key-btn {
+    background-color: #3a3a3a;
+    border: 1px solid #555;
+    border-radius: 6px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 10px 0;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.key-btn:hover
+{
+    background-color: #555;
+    border-color: #777;
+}
+
+.key-btn:active
+{
+    transform: scale(0.95);
+}
