@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import HangmanFigure from '../../components/game/HangmanFigure/HangmanFigure';
 import WordDisplay from '../../components/game/WordDisplay/WordDisplay';
 import Keyboard from '../../components/game/Keyboard/Keyboard';
@@ -8,7 +9,9 @@ import { useHangman } from '../../hooks/useHangman';
 import { useSettings } from '../../context/SettingsContext';
 import './GamePage.css';
 
-const GamePage = ({ onGoHome }) => {
+const GamePage = () => {
+    const { userId } = useParams();
+    const navigate = useNavigate();
     const { settings } = useSettings();
 
     const {
@@ -18,8 +21,16 @@ const GamePage = ({ onGoHome }) => {
 
     const isGameOver = isWinner || isLoser;
 
+    const handleGoHome = () => {
+        navigate('/');
+    };
+
     return (
         <div className="page game-page">
+            <div style={{position: 'absolute', top: 10, right: 10, opacity: 0.5}}>
+                Гравець: {userId}
+            </div>
+
             <div className="game-top">
                 <HangmanFigure mistakes={mistakes} maxMistakes={maxMistakes} />
             </div>
@@ -43,7 +54,7 @@ const GamePage = ({ onGoHome }) => {
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
                         <Button onClick={startNewGame}>Наступний раунд</Button>
-                        <Button variant="secondary" onClick={onGoHome}>Головне меню</Button>
+                        <Button variant="secondary" onClick={handleGoHome}>Головне меню</Button>
                     </div>
                 </div>
             </Modal>

@@ -1,13 +1,20 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from '../../components/common/Button/Button';
 import Modal from '../../components/common/Modal/Modal';
 import SettingsForm from '../../components/common/SettingsForm/SettingsForm';
 import { useSettings } from '../../context/SettingsContext';
 import './StartPage.css';
 
-const StartPage = ({ onStart }) => {
+const StartPage = () => {
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const { settings } = useSettings();
+    const navigate = useNavigate();
+
+    const handleStartGame = () => {
+        const userId = settings.userName || 'guest';
+        navigate(`/game/${userId}`);
+    };
 
     return (
         <div className="page start-page">
@@ -15,7 +22,7 @@ const StartPage = ({ onStart }) => {
             <p>Привіт, {settings.userName}!</p>
 
             <div className="start-buttons">
-                <Button onClick={onStart}>Почати гру</Button>
+                <Button onClick={handleStartGame}>Почати гру</Button>
                 <Button variant="secondary" onClick={() => setIsSettingsOpen(true)}>
                     Налаштування
                 </Button>

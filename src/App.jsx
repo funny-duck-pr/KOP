@@ -1,22 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { SettingsProvider } from './context/SettingsContext';
 import StartPage from './pages/StartPage/StartPage';
 import GamePage from './pages/GamePage/GamePage';
 import './App.css';
 
-function App() {
-    const [currentView, setCurrentView] = useState('start');
-
+function App()
+{
     return (
         <SettingsProvider>
             <div className="app-container">
-                {currentView === 'start' && (
-                    <StartPage onStart={() => setCurrentView('game')} />
-                )}
+                <Routes>
+                    <Route path="/" element={<StartPage />} />
 
-                {currentView === 'game' && (
-                    <GamePage onGoHome={() => setCurrentView('start')} />
-                )}
+                    <Route path="/game/:userId" element={<GamePage />} />
+
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
             </div>
         </SettingsProvider>
     );

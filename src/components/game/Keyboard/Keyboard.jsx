@@ -1,19 +1,17 @@
 import React from 'react';
-import './Keyboard.css';
+import styles from './Keyboard.module.css';
 
-const Keyboard = ({ onGuess, guessedLetters, disabled }) =>
-{
+const Keyboard = ({ onGuess, guessedLetters, disabled }) => {
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
     return (
-        <div className="keyboard-grid">
-            {alphabet.map((char) =>
-            {
+        <div className={styles.keyboardGrid}>
+            {alphabet.map((char) => {
                 const isGuessed = guessedLetters.has(char);
                 return (
                     <button
                         key={char}
-                        className={`key-btn ${isGuessed ? 'disabled' : ''}`}
+                        className={`${styles.keyBtn} ${isGuessed ? styles.disabled : ''}`}
                         onClick={() => onGuess(char)}
                         disabled={isGuessed || disabled}
                     >
