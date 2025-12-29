@@ -1,0 +1,36 @@
+.settings-form
+{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #333;
+    padding: 20px;
+    border-radius: 12px;
+    min-width: 300px;
+}
+.form-group
+{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.form-group label
+{
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+.form-group input, .form-group select
+{
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #555;
+    background: #222;
+    color: white;
+}
+.error
+{
+    color: #ff4d4d;
+    font-size: 0.8rem;
+    margin: 5px 0 0;
+}

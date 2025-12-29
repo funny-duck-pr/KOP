@@ -1,40 +1,27 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import HangmanFigure from '../../components/game/HangmanFigure/HangmanFigure';
 import WordDisplay from '../../components/game/WordDisplay/WordDisplay';
 import Keyboard from '../../components/game/Keyboard/Keyboard';
+import Modal from '../../components/common/Modal/Modal';
+import Button from '../../components/common/Button/Button';
 import { useHangman } from '../../hooks/useHangman';
+import { useSettings } from '../../context/SettingsContext';
 import './GamePage.css';
 
-const GamePage = ({ onEndGame }) =>
-{
-    const
-        {
-        targetWord,
-        guessedLetters,
-        mistakes,
-        guessLetter,
-        isWinner,
-        isLoser
-    } = useHangman();
+const GamePage = ({ onGoHome }) => {
+    const { settings } = useSettings();
 
-    useEffect(() =>
-    {
-        if (isWinner)
-        {
-            const timer = setTimeout(() => onEndGame(true, targetWord), 500);
-            return () => clearTimeout(timer);
-        }
-        if (isLoser)
-        {
-            const timer = setTimeout(() => onEndGame(false, targetWord), 500);
-            return () => clearTimeout(timer);
-        }
-    }, [isWinner, isLoser, onEndGame, targetWord]);
+    const {
+        targetWord, guessedLetters, mistakes, maxMistakes,
+        isWinner, isLoser, guessLetter, startNewGame
+    } = useHangman(settings);
+
+    const isGameOver = isWinner || isLoser;
 
     return (
         <div className="page game-page">
             <div className="game-top">
-                <HangmanFigure mistakes={mistakes} />
+                <HangmanFigure mistakes={mistakes} maxMistakes={maxMistakes} />
             </div>
 
             <div className="game-middle">
@@ -45,9 +32,21 @@ const GamePage = ({ onEndGame }) =>
                 <Keyboard
                     onGuess={guessLetter}
                     guessedLetters={guessedLetters}
-                    disabled={isWinner || isLoser}
+                    disabled={isGameOver}
                 />
             </div>
+
+            <Modal isOpen={isGameOver}>
+                <div className="result-modal-content" style={{ padding: '30px', textAlign: 'center', minWidth: '300px' }}>
+                    <h2>{isWinner ? "Перемога! 🎉" : "Поразка 💀"}</h2>
+                    <p>Слово було: <strong style={{ color: '#646cff' }}>{targetWord}</strong></p>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
+                        <Button onClick={startNewGame}>Наступний раунд</Button>
+                        <Button variant="secondary" onClick={onGoHome}>Головне меню</Button>
+                    </div>
+                </div>
+            </Modal>
         </div>
     );
 };

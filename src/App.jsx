@@ -1,56 +1,24 @@
 import React, { useState } from 'react';
+import { SettingsProvider } from './context/SettingsContext';
 import StartPage from './pages/StartPage/StartPage';
 import GamePage from './pages/GamePage/GamePage';
-import ResultPage from './pages/ResultPage/ResultPage';
 import './App.css';
 
-function App()
-{
+function App() {
     const [currentView, setCurrentView] = useState('start');
-    const [isWinner, setIsWinner] = useState(false);
-    const [lastWord, setLastWord] = useState('');
-
-    const handleStartGame = () =>
-    {
-        setCurrentView('game');
-    };
-
-    const handleEndGame = (winStatus, word) =>
-    {
-        setIsWinner(winStatus);
-        setLastWord(word);
-        setCurrentView('result');
-    };
-
-    const handleRestart = () =>
-    {
-        setCurrentView('game');
-    };
-
-    const handleBackToMenu = () =>
-    {
-        setCurrentView('start');
-    };
 
     return (
-        <div className="app-container">
-            {currentView === 'start' && (
-                <StartPage onStart={handleStartGame} />
-            )}
+        <SettingsProvider>
+            <div className="app-container">
+                {currentView === 'start' && (
+                    <StartPage onStart={() => setCurrentView('game')} />
+                )}
 
-            {currentView === 'game' && (
-                <GamePage onEndGame={handleEndGame} />
-            )}
-
-            {currentView === 'result' && (
-                <ResultPage
-                    isWinner={isWinner}
-                    word={lastWord}
-                    onRestart={handleRestart}
-                    onGoHome={handleBackToMenu}
-                />
-            )}
-        </div>
+                {currentView === 'game' && (
+                    <GamePage onGoHome={() => setCurrentView('start')} />
+                )}
+            </div>
+        </SettingsProvider>
     );
 }
 

@@ -1,53 +1,49 @@
 import { useState, useCallback, useEffect } from 'react';
 
-const WORDS = ['REACT', 'JAVASCRIPT', 'FRONTEND', 'COMPONENT', 'HOOK'];
+const WORDS_DB = {
+    easy: ['CAT', 'DOG', 'SUN', 'BOX', 'RED'],
+    medium: ['REACT', 'CODE', 'WEB', 'DATA', 'LOOP'],
+    hard: ['JAVASCRIPT', 'COMPONENT', 'INTERFACE', 'DEVELOPER', 'ALGORITHM']
+};
 
-export const useHangman = () =>
-{
+export const useHangman = (settings) => {
+    const { difficulty, maxMistakes } = settings;
+
     const [targetWord, setTargetWord] = useState('');
     const [guessedLetters, setGuessedLetters] = useState(new Set());
     const [mistakes, setMistakes] = useState(0);
-    const maxMistakes = 6;
 
-    // Функція для запуску/перезапуску гри
-    const startNewGame = useCallback(() =>
-    {
-        const randomWord = WORDS[Math.floor(Math.random() * WORDS.length)];
+    const startNewGame = useCallback(() => {
+        const wordList = WORDS_DB[difficulty] || WORDS_DB.medium;
+        const randomWord = wordList[Math.floor(Math.random() * wordList.length)];
+
         setTargetWord(randomWord);
         setGuessedLetters(new Set());
         setMistakes(0);
-    }, []);
+    }, [difficulty]);
 
-    // Ініціалізація гри при першому рендері
-    useEffect(() =>
-    {
+    useEffect(() => {
         startNewGame();
     }, [startNewGame]);
 
-    // Основна логіка: вгадування літери
-    const guessLetter = useCallback((letter) =>
-    {
+    const guessLetter = useCallback((letter) => {
         if (mistakes >= maxMistakes || guessedLetters.has(letter)) return;
 
-        setGuessedLetters((prev) =>
-        {
+        setGuessedLetters((prev) => {
             const newSet = new Set(prev);
             newSet.add(letter);
             return newSet;
         });
 
-        if (!targetWord.includes(letter))
-        {
+        if (!targetWord.includes(letter)) {
             setMistakes((prev) => prev + 1);
         }
     }, [mistakes, maxMistakes, guessedLetters, targetWord]);
 
     const isLoser = mistakes >= maxMistakes;
-    const isWinner = targetWord
-        .split('')
-        .every((char) => guessedLetters.has(char)) && targetWord.length > 0;
+    const isWinner = targetWord && targetWord.split('').every((char) => guessedLetters.has(char));
 
-    return{
+    return {
         targetWord,
         guessedLetters,
         mistakes,
