@@ -6,6 +6,22 @@ const WORDS_DB = {
     hard: ['JAVASCRIPT', 'COMPONENT', 'INTERFACE', 'DEVELOPER', 'ALGORITHM']
 };
 
+/**
+ * Кастомний хук для логіки гри "Шибениця".
+ * @param {Object} settings - Налаштування гри.
+ * @param {'easy'|'medium'|'hard'} settings.difficulty - Рівень складності.
+ * @param {number} settings.maxMistakes - Ліміт спроб.
+ * @returns {{
+ * targetWord: string,
+ * guessedLetters: Set<string>,
+ * mistakes: number,
+ * maxMistakes: number,
+ * isWinner: boolean,
+ * isLoser: boolean,
+ * guessLetter: Function,
+ * startNewGame: Function
+ * }} Об'єкт стану гри та функції керування.
+ */
 export const useHangman = (settings) => {
     const { difficulty, maxMistakes } = settings;
 

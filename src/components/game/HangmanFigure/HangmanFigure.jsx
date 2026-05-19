@@ -1,6 +1,13 @@
 import React from 'react';
 import './HangmanFigure.css';
 
+/**
+ * Візуальне відображення шибениці залежно від кількості помилок.
+ * @param {Object} props - Властивості компонента.
+ * @param {number} props.mistakes - Поточна кількість помилок гравця (від 0 до 6).
+ * @returns {JSX.Element}
+ */
+
 const HangmanFigure = ({ mistakes }) =>
 {
     const strokeWidth = 4;
