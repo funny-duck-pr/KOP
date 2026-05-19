@@ -58,7 +58,7 @@
 
 Згенерувати документацію: npm run docs
 
-Переглянути документацію можна [тут](./video/docs.mp4)
+Переглянути документацію можна [тут](https://drive.google.com/file/d/1dW9svD6Tjw7JU6yxS-GIs1BMRozPJLn9/view?usp=sharing)
 
 ### 2. Storybook (візуальна документація)
 
@@ -69,7 +69,7 @@
 
 Запуск Storybook: npm run storybook
 
-[Storybook](./video/storybook.mp4)
+[Storybook](https://drive.google.com/file/d/1dCNXiaIU9y7Gb2RzyuN-ziOD_SiajQUm/view?usp=sharing)
 
 ### 3. Ліцензія
 
